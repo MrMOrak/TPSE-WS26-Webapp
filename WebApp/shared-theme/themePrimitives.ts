@@ -7,7 +7,7 @@ declare module '@mui/material/Paper' {
   }
 }
 declare module '@mui/material/styles' {
-  interface ColorRange {
+  interface PaletteColor {
     50: string;
     100: string;
     200: string;
@@ -19,13 +19,15 @@ declare module '@mui/material/styles' {
     800: string;
     900: string;
   }
-
-  interface PaletteColor extends ColorRange {}
-
   interface Palette {
     baseShadow: string;
   }
 }
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface Palette {
+    baseShadow: string;
+  }
+
 
 const defaultTheme = createTheme();
 
