@@ -56,4 +56,4 @@
      (`<<<<<<<`, `=======`, `>>>>>>>`), then run `git add "filename"` and `git commit`.
 5. Push to the remote feature branch:
    `git push`
-6. Ask for a [pull request](CODEREVIEW.md) to add the implemented feature to the master branch and change the ticket status to "In Review".
+6. Ask for a [pull request](./.github/pull_request_template.md) to add the implemented feature to the master branch and change the ticket status to "In Review".
