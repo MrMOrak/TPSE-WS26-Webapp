@@ -1,5 +1,3 @@
-# Code Review Checklist
- 
 ## 0. Prerequisites (before the review)
  
 - [ ] The code is reviewed by someone who **did not write it**
