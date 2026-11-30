@@ -9,6 +9,7 @@ This project aims to create a file management system in the form of a web-based 
 - Git
 - Node.js (LTS) with npm
 - Python 3.11 or newer with pip
+- Docker Version 4.100.1 or newer
 
 ## Install
 
@@ -36,6 +37,8 @@ npm install
 
 ## Usage
 
+###### Without Docker
+
 Start backend and frontend in two separate terminals.
 
 Backend (FastAPI), from `Backend/`:
@@ -56,6 +59,21 @@ Runs at http://localhost:3000 and shows the "Hello World" page.
 
 Production build of the frontend: `npm run build` followed by `npm run start`.
 
+#### Using Docker
+
+Make sure Docker is installed and running.
+
+Full application, from the project root `./`:
+
+```bash
+docker compose up
+```
+
+Starts the database, frontend, and backend.
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8000
+
 ## Tech Stack
 
 | Layer                    | Technology                |
@@ -63,6 +81,7 @@ Production build of the frontend: `npm run build` followed by `npm run start`.
 | Frontend (Presentation)  | TypeScript, React (Next.js) |
 | Backend (Logic)          | Python (FastAPI)          |
 | Database                 | PostgreSQL, search index  |
+| Containerization         | Docker, Docker Compose          |
 
 Monolithic web app with a layered architecture.
 
@@ -80,6 +99,7 @@ Monolithic web app with a layered architecture.
 
 The master branch is protected and can only be altered by issuing a pull-request. 
 The PR is checked in accordance with these [criteria](./documentation/CODEREVIEW.md).
+
 [Contribution guideline](./documentation/CONTRIBUTION.md).
 
 ## License
