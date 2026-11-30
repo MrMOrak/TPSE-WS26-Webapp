@@ -79,7 +79,7 @@ Monolithic web app with a layered architecture.
 ## Reviews
 
 The master branch is protected and can only be altered by issuing a pull-request. 
-The PR is checked in accordance with these [criteria](./documentation/CODEREVIEW.md).
+The PR is checked in accordance with these [criteria](./.github/pull_request_template.md).
 [Contribution guideline](./documentation/CONTRIBUTION.md).
 
 ## License
