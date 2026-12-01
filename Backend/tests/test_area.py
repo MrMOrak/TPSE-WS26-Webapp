@@ -5,7 +5,7 @@ import pytest
 from classification.area import derive_area
 from config import DEFAULT_AREA
 
-THESIS_PATH = "03_Lehre/Abschlussarbeiten/02_Bachelor_Thesis/2023_Person_L/Abgabe/Thesis_final.pdf"
+THESIS_PATH = "03_Lehre/Abschlussarbeiten/02_Bachelor_Thesis/2023_Person_L/2023-07-24_Thesis_final.pdf"
 LECTURE_PATH = "03_Lehre/Vorlesung/GeoAI/SoSe 2025/lecture_slides/intro.pdf"
 
 
@@ -14,10 +14,10 @@ LECTURE_PATH = "03_Lehre/Vorlesung/GeoAI/SoSe 2025/lecture_slides/intro.pdf"
     [
         # real paths from the dummy drive, one or more per area
         ("01_Admin/Hardware/IP-Adressen/Inventar.xlsx", "Admin"),
-        ("02_Daten/Messungen/run_01.csv", "Research"),
+        ("02_Daten/Kalibrierfeld", "Research"),
         (LECTURE_PATH, "Teaching"),
         (THESIS_PATH, "Theses"),
-        ("04_Projekte/DFG_Projekt/antrag.docx", "Research"),
+        ("04_Projekte/2025-03-20_Liste.xlsx", "Research"),
         # folder itself, without a file
         ("01_Admin", "Admin"),
         ("03_Lehre/Abschlussarbeiten", "Theses"),
@@ -72,8 +72,8 @@ def test_accepts_path_objects(path):
 @pytest.mark.parametrize(
     "path",
     [
-        "05_Quellen/Literatur/paper.pdf",
-        "06_Share/Austausch/notizen.txt",
+        "05_Quellen/Paper_Poster",
+        "06_Share/00_General",
         "03_LehreAlt/x.pdf",  # similar name, but a different folder
         "Archiv/03_Lehre/x.pdf",  # known folder not at drive root
         "",
