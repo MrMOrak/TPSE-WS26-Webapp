@@ -6,7 +6,7 @@ from classification.area import derive_area
 from config import DEFAULT_AREA
 
 THESIS_PATH = "03_Lehre/Abschlussarbeiten/02_Bachelor_Thesis/2023_Person_L/2023-07-24_Thesis_final.pdf"
-LECTURE_PATH = "03_Lehre/Vorlesung/GeoAI/SoSe 2025/lecture_slides/intro.pdf"
+LECTURE_PATH = "03_Lehre/Vorlesung/GeoAI/SoSe 2025/lecture_slides/Vortrag.pptx"
 
 
 @pytest.mark.parametrize(
