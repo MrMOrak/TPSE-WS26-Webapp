@@ -2,6 +2,10 @@ import os
 import secrets
 from datetime import datetime, timedelta, timezone
 
+from dotenv import load_dotenv
+
+load_dotenv()  # reads Backend/.env (AUTH_USER, AUTH_PASSWORD, COOKIE_SECURE)
+
 SESSION_COOKIE = "session"
 SESSION_LIFETIME = timedelta(days=7)
 

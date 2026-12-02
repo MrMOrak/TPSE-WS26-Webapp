@@ -1,8 +1,8 @@
 import os
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, HTTPException, Response, status
 
-from auth.dependencies import SessionCookie, require_session
+from auth.dependencies import SessionCookie
 from auth.schemas import LoginRequest
 from auth.service import SESSION_COOKIE, SESSION_LIFETIME, check_credentials, create_session, delete_session
 
@@ -34,7 +34,7 @@ def logout(response: Response, session_id: SessionCookie = None) -> dict[str, bo
     return {"logged_in": False}
 
 
-@router.get("/status", dependencies=[Depends(require_session)])
+@router.get("/status")
 def session_status() -> dict[str, bool]:
     """Lets the frontend check whether its session is still valid (200 = yes, 401 = no)."""
     return {"logged_in": True}
