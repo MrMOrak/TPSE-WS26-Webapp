@@ -1,9 +1,12 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Box, CssBaseline } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import Navigationbar from "@/components/Navigationbar/Navigationbar";
+import AppNavbar from '../components/Navigationbar/AppNavbar'
+import SideMenu from '../components/Navigationbar/SideMenu'
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
            <AppRouterCacheProvider>
           <CssBaseline />
           <Box sx={{ display: "flex" }}>
-            <Navigationbar />
+            <SideMenu />
+            <AppNavbar/>
             <Box component="main" sx={{ flexGrow: 1, p: 2 }}>
               {children}
             </Box>
