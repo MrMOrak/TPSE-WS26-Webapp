@@ -6,8 +6,7 @@ import { Box, CssBaseline } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import AppNavbar from '../components/Navigationbar/AppNavbar'
 import SideMenu from '../components/Navigationbar/SideMenu'
-// import App from "next/app";
-//import Navigationbar from "@/components/Navigationbar/Navigationbar";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

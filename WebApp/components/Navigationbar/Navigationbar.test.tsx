@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-// import Navigationbar from "./Navigationbar";
 import SideMenu from "./SideMenu";
 import MenuContent from "./MenuContent"
 
