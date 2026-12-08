@@ -1,4 +1,4 @@
-"""TPSE-64: derive the area ("Bereich") from a file path."""
+"""Derive the area ("Bereich") from a file path."""
 
 import os
 
@@ -16,20 +16,11 @@ def _split_path(path: str) -> list[str]:
 
 
 def derive_area(path: str | os.PathLike[str]) -> str:
-    """Return the area for a file path.
+    """Return the area for a path relative to the drive root.
 
-    The path must be RELATIVE TO THE DRIVE ROOT, i.e. its first folder is
-    one of the top-level drive folders such as "03_Lehre". A leading "/"
-    or "./" is ignored, so "/03_Lehre/..." works. An absolute server path
-    like "/mnt/drive/03_Lehre/..." does NOT work: its first folder is
-    "mnt", so it silently returns DEFAULT_AREA. Strip the drive mount
-    point before calling this function.
-
-    Accepts str and os.PathLike (e.g. pathlib.Path), "/" or "\\" as
-    separators, and matches folder names case-insensitively. The most
-    specific matching prefix wins, e.g. "03_Lehre/Abschlussarbeiten/..."
-    -> "Theses" rather than "Teaching". Unknown or empty paths return
-    DEFAULT_AREA ("Other").
+    Example: "03_Lehre/Abschlussarbeiten/x.pdf" -> "Theses".
+    Unknown paths, including ones that still contain the mount point
+    ("/mnt/drive/..."), return DEFAULT_AREA.
     """
     segments = _split_path(os.fspath(path))
 
