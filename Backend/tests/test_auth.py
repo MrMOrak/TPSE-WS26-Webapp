@@ -15,11 +15,11 @@ def test_made_up_cookie_is_rejected(client):
 
 
 def test_login_sets_persistent_httponly_cookie(client):
-    # The correct login sets a cookie that lasts 7 days and is hidden from JavaScript
+    # The correct login sets a long-lasting cookie that is hidden from JavaScript
     response = client.post("/auth/login", json={"username": "tester", "password": "test-password"})
     assert response.status_code == 200
     cookie = response.headers["set-cookie"]
-    assert "Max-Age=604800" in cookie  # 7 days in seconds
+    assert "Max-Age=34560000" in cookie  # 400 days in seconds
     assert "HttpOnly" in cookie
 
 
