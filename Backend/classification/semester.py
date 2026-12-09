@@ -1,4 +1,4 @@
-"""derive the semester from a file path."""
+"""Derive the semester from a file path."""
 
 import os
 import re
@@ -54,21 +54,11 @@ class Semester:
 
 
 def derive_semester(path: str | os.PathLike[str]) -> Semester | None:
-    """Return the semester for a file path, or None if none is found.
+    """Return the semester for a path relative to the drive root.
 
-    Every folder name and the file name (without extension) is checked.
-    Rules:
-    - A semester needs a marker (WiSe, SoSe, WS, SS, Wintersemester,
-      Sommersemester; any case) plus a year. A bare year such as "2024" or
-      "2018-06-18" is not a semester.
-    - The most specific match wins: the file name first, then the closest
-      folder, up to the top folder (same idea as derive_area).
-    - A winter semester with one year means its start year:
-      "WiSe_2023" -> WiSe 2023/24.
-    - Two-digit years are 20xx: "SoSe25" -> SoSe 2025.
-    - A winter semester with two years must have consecutive years
-      ("2018-19", "2019_2020", "WiSe_2223"), otherwise it is not recognised.
-    - Unrecognised paths return None ("unknown"), never an error.
+    Example: "03_Lehre/Vorlesung/GeoAI/SoSe 2025/x.pdf" -> SoSe_2025.
+    The file name and the closest folder win over folders further up.
+    Unrecognised paths return None instead of raising an error.
     """
     segments = split_path(os.fspath(path))
     if segments:
