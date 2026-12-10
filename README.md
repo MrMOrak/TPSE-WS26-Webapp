@@ -28,6 +28,15 @@ source .venv/bin/activate        # Windows (cmd): .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+Create the file `Backend/.env` with a login for local development (never commit it):
+
+```
+AUTH_USER=dev
+AUTH_PASSWORD=dev
+```
+
+Without these values, nobody can log in. In production (HTTPS), also set `COOKIE_SECURE=true`.
+
 Frontend:
 
 ```bash
@@ -47,7 +56,7 @@ Backend (FastAPI), from `Backend/`:
 uvicorn main:app --reload
 ```
 
-Runs at http://localhost:8000 and returns `{"message": "Hello World vom Backend"}`.
+Runs at http://localhost:8000 and all routes require a login and return `401` without one.
 
 Frontend (Next.js), from `WebApp/`:
 

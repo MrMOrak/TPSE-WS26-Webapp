@@ -4,7 +4,10 @@ from fastapi import APIRouter, HTTPException, Response, status
 
 from auth.dependencies import SessionCookie
 from auth.schemas import LoginRequest
-from auth.service import SESSION_COOKIE, SESSION_LIFETIME, check_credentials, create_session, delete_session
+from auth.service import SESSION_COOKIE, check_credentials, create_session, delete_session
+from auth.service import SESSION_COOKIE, check_credentials, create_session, delete_session
+
+COOKIE_MAX_AGE = 400 * 24 * 60 * 60  # 400 days in seconds, the longest lifetime browsers allow
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -17,7 +20,7 @@ def login(credentials: LoginRequest, response: Response) -> dict[str, bool]:
     response.set_cookie(
         key=SESSION_COOKIE,
         value=create_session(),
-        max_age=int(SESSION_LIFETIME.total_seconds()),  # expiry date -> cookie survives a browser restart
+        max_age=COOKIE_MAX_AGE,  # without it, the browser deletes the cookie when it is closed
         httponly=True,   # JavaScript cannot read the cookie -> XSS cannot steal the session
         samesite="lax",  # not sent on cross-site POSTs -> protects against CSRF
         secure=os.getenv("COOKIE_SECURE", "false") == "true",  # set to true in production (HTTPS only)
