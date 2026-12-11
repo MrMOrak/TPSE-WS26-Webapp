@@ -6,6 +6,7 @@ import { Box, CssBaseline } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import AppNavbar from '../components/Navigationbar/AppNavbar'
 import SideMenu from '../components/Navigationbar/SideMenu'
+import Header from '../components/Navigationbar/Header';
 
 
 const geistSans = Geist({
@@ -29,17 +30,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-           <AppRouterCacheProvider>
+        <AppRouterCacheProvider>
           <CssBaseline />
-          <Box sx={{ display: "flex" }}>
+
+          <Box sx={{ display: "flex", minHeight: '100vh' }}>
             <SideMenu />
-            <AppNavbar/>
-            <Box component="main" sx={{ flexGrow: 1, p: 2 }}>
-              {children}
+
+            <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+              <AppNavbar />
+
+              <Box component="main" sx={{ p: 2, minWidth: 0  }}>
+                <Header />
+
+                {children}
+              </Box>
             </Box>
           </Box>
         </AppRouterCacheProvider>
-        </body>
+      </body>
     </html>
   );
 }
