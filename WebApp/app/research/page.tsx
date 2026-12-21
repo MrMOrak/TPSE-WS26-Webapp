@@ -1,13 +1,12 @@
 'use client';
-
-import Header from '../../dashboard/components/Header';
+import Box from '@mui/material/Box';
 
 export default function SimpleContainer() {
   return (
     <>
-      <Header />
-       
+       <Box>
             <h2>Research</h2>
+            </Box>
             
       
      
