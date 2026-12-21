@@ -106,6 +106,12 @@ To use a different location locally, set the variable, e.g. `export DUMMY_DRIVE_
 With Docker, the path is read from `.env` (`DUMMY_DRIVE_PATH`, default `/data/FG_Laufwerk_Dummy`).
 Without Docker, the backend does not read `.env` yet (planned in TPSE-47); it uses the default from `Backend/config.py` or the value of `export DUMMY_DRIVE_PATH=...`.
 
+### Switching to the real drive
+`DUMMY_DRIVE_PATH` points to the dummy drive by default. To index the real
+drive later, set the variable in `.env` to the real path (for Docker: mount
+it as a volume in `docker-compose.yml` and use the container path).
+No code change in `config.py` is needed.
+
 ### Exclusion rules
 
 File and folder names matching these patterns are skipped by the indexer. Matching is case-insensitive and applies to the name only, not the full path (see `is_excluded` in `Backend/config.py`).
