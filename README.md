@@ -27,14 +27,13 @@ source .venv/bin/activate        # Windows (cmd): .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Create the file `Backend/.env` with a login for local development (never commit it):
+Create your local environment file from the template (run in `Backend/`):
 
-```
-AUTH_USER=dev
-AUTH_PASSWORD=dev
+```bash
+cp .env-example .env
 ```
 
-Without these values, nobody can log in. In production (HTTPS), also set `COOKIE_SECURE=true`.
+Then fill in the values in `Backend/.env`. You get them from the team, not from this repository. Never commit `.env`.
 
 Frontend:
 
