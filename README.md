@@ -28,6 +28,14 @@ source .venv/bin/activate        # Windows (cmd): .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+Create your local environment file from the template (run in `Backend/`):
+
+```bash
+cp .env-example .env
+```
+
+Then fill in the values in `Backend/.env`. You get them from the team, not from this repository. Never commit `.env`.
+
 Frontend:
 
 ```bash
@@ -47,7 +55,7 @@ Backend (FastAPI), from `Backend/`:
 uvicorn main:app --reload
 ```
 
-Runs at http://localhost:8000 and returns `{"message": "Hello World vom Backend"}`.
+Runs at http://localhost:8000 and all routes require a login and return `401` without one.
 
 Frontend (Next.js), from `WebApp/`:
 

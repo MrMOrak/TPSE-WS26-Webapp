@@ -1,21 +1,16 @@
 import os
 import secrets
-from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
 
 load_dotenv()  # reads Backend/.env (AUTH_USER, AUTH_PASSWORD, COOKIE_SECURE)
 
 SESSION_COOKIE = "session"
-SESSION_LIFETIME = timedelta(days=7)
 
-# Session ID -> expiry time. Kept in memory only, so all sessions are lost on restart.
+# IDs of all active sessions. They never expire, only a logout removes them.
+# Kept in memory only, so all sessions are lost on restart.
 # Follow-up ticket: store sessions in Postgres.
-_sessions: dict[str, datetime] = {}
-
-
-def _now() -> datetime:
-    return datetime.now(timezone.utc)
+_sessions: set[str] = set()
 
 
 def check_credentials(username: str, password: str) -> bool:
@@ -33,19 +28,13 @@ def check_credentials(username: str, password: str) -> bool:
 def create_session() -> str:
     """Creates a new session and returns its random, unguessable ID."""
     session_id = secrets.token_urlsafe(32)
-    _sessions[session_id] = _now() + SESSION_LIFETIME
+    _sessions.add(session_id)
     return session_id
 
 
 def is_valid_session(session_id: str) -> bool:
-    expires_at = _sessions.get(session_id)
-    if expires_at is None:
-        return False
-    if expires_at <= _now():
-        delete_session(session_id)  # clean up the expired session
-        return False
-    return True
+    return session_id in _sessions
 
 
 def delete_session(session_id: str) -> None:
-    _sessions.pop(session_id, None)
+    _sessions.discard(session_id)
