@@ -5,7 +5,6 @@ from fastapi import APIRouter, HTTPException, Response, status
 from auth.dependencies import SessionCookie
 from auth.schemas import LoginRequest
 from auth.service import SESSION_COOKIE, check_credentials, create_session, delete_session
-from auth.service import SESSION_COOKIE, check_credentials, create_session, delete_session
 
 COOKIE_MAX_AGE = 400 * 24 * 60 * 60  # 400 days in seconds, the longest lifetime browsers allow
 
