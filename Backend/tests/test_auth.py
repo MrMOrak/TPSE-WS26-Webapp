@@ -32,3 +32,12 @@ def test_logout_ends_session(logged_in_client):
     # After logout, protected routes are locked again
     logged_in_client.post("/auth/logout")
     assert logged_in_client.get("/auth/status").status_code == 401
+    
+
+def test_old_session_is_rejected_after_logout(logged_in_client):
+    # Logout also deletes the browser cookie, so we put the old one back:
+    # the server itself must reject the old session
+    old_session_id = logged_in_client.cookies["session"]
+    logged_in_client.post("/auth/logout")
+    logged_in_client.cookies.set("session", old_session_id)
+    assert logged_in_client.get("/auth/status").status_code == 401
