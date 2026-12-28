@@ -11,6 +11,7 @@ import NotificationsRoundedIcon from '@mui/icons-material/NotificationsRounded';
 import MenuButton from './MenuButton';
 import MenuContent from './MenuContent';
 import CardAlert from './CardAlert';
+import { logout } from '../auth/logout';
 
 interface SideMenuMobileProps {
   open: boolean | undefined;
@@ -71,3 +72,4 @@ export default function SideMenuMobile({ open, toggleDrawer }: SideMenuMobilePro
     </Drawer>
   );
 }
+          <Button variant="outlined" fullWidth startIcon={<LogoutRoundedIcon />} onClick={logout}></Button>

@@ -31,13 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
            <AppRouterCacheProvider>
           <CssBaseline />
-          <Box sx={{ display: "flex" }}>
-            <SideMenu />
-            <AppNavbar/>
-            <Box component="main" sx={{ flexGrow: 1, p: 2 }}>
-              {children}
-            </Box>
-          </Box>
+          <AppShell>{children}</AppShell>
         </AppRouterCacheProvider>
         </body>
     </html>

@@ -11,6 +11,7 @@ import ListItemIcon, { listItemIconClasses } from '@mui/material/ListItemIcon';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
 import MenuButton from './MenuButton';
+import { logout } from '../auth/logout';
 
 const MenuItem = styled(MuiMenuItem)({
   margin: '2px 0',
@@ -53,6 +54,7 @@ export default function OptionsMenu() {
             margin: '4px -4px',
           },
         }}
+          onClick={logout}
       >
         <MenuItem onClick={handleClose}>Profile</MenuItem>
         <MenuItem onClick={handleClose}>My account</MenuItem>
