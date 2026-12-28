@@ -1,0 +1,10 @@
+name: localhost
+variables:
+  - name: url
+    value: localhost:8000
+  - secret: true
+    name: user
+    description: ""
+  - secret: true
+    name: pass
+    description: ""
