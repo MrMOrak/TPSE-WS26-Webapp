@@ -21,6 +21,8 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      AUTH_USER: ${AUTH_USER}
+      AUTH_PASSWORD: ${AUTH_PASSWORD}
       DUMMY_DRIVE_PATH: ${DUMMY_DRIVE_PATH:-/data/FG_Laufwerk_Dummy}
     volumes:
       - ./data:/data:ro
@@ -34,7 +36,7 @@ services:
     build:
       context: ./WebApp
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:8000
+        BACKEND_URL: http://backend:8000  # inside Docker, the backend is reachable by its service name
     restart: unless-stopped
     depends_on:
       - backend

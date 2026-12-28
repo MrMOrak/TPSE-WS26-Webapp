@@ -7,8 +7,9 @@ RUN npm ci
 
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+# Where the backend is; needed while building (rewrites in next.config.ts) and while running (proxy.ts)
+ARG BACKEND_URL
+ENV BACKEND_URL=$BACKEND_URL
 
 RUN npm run build
 
