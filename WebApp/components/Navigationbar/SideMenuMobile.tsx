@@ -64,7 +64,7 @@ export default function SideMenuMobile({ open, toggleDrawer }: SideMenuMobilePro
         </Stack>
         <CardAlert />
         <Stack sx={{ p: 2 }}>
-          <Button variant="outlined" fullWidth startIcon={<LogoutRoundedIcon />}>
+          <Button variant="outlined" fullWidth startIcon={<LogoutRoundedIcon />} onClick={logout}>
             Logout
           </Button>
         </Stack>
@@ -72,4 +72,3 @@ export default function SideMenuMobile({ open, toggleDrawer }: SideMenuMobilePro
     </Drawer>
   );
 }
-          <Button variant="outlined" fullWidth startIcon={<LogoutRoundedIcon />} onClick={logout}></Button>
