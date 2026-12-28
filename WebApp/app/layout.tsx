@@ -1,13 +1,12 @@
-
+// Root layout: Next.js wraps EVERY page of the app in this component.
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Box, CssBaseline } from "@mui/material";
+import { CssBaseline } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import AppNavbar from '../components/Navigationbar/AppNavbar'
-import SideMenu from '../components/Navigationbar/SideMenu'
+import AppShell from '../components/AppShell'
 
-
+// Fonts from Google, used via the CSS variables in <html> below
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -18,10 +17,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Next.js puts this into the <head> of every page: the title shown in the browser tab
 export const metadata: Metadata = {
   title: "FG Geodesy"
 };
 
+// children = the content of the page that is currently open (e.g. app/teaching/page.tsx)
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -31,13 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
            <AppRouterCacheProvider>
           <CssBaseline />
-          <Box sx={{ display: "flex" }}>
-            <SideMenu />
-            <AppNavbar/>
-            <Box component="main" sx={{ flexGrow: 1, p: 2 }}>
-              {children}
-            </Box>
-          </Box>
+          {/* Adds the navigation around the page, except on /login */}
+          <AppShell>{children}</AppShell>
         </AppRouterCacheProvider>
         </body>
     </html>

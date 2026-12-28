@@ -55,7 +55,7 @@ Frontend (Next.js), from `WebApp/`:
 npm run dev
 ```
 
-Runs at http://localhost:3000 and shows the "Hello World" page.
+Runs at http://localhost:3000 and opens the login page first. The backend must be running, otherwise the login fails.
 
 Production build of the frontend: `npm run build` followed by `npm run start`.
 
@@ -63,7 +63,7 @@ Production build of the frontend: `npm run build` followed by `npm run start`.
 
 Make sure Docker is installed and running.
 
-Add .env file from .env-example and add our credentials into the variables. 
+Add .env file from .env-example and add our credentials into the variables, including the login (`AUTH_USER`, `AUTH_PASSWORD`). 
 Password should not include special characters.
 
 Full application, from the project root `./`:
