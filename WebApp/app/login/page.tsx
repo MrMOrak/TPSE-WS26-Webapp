@@ -14,9 +14,10 @@ export default function LoginPage() {
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault(); // we send the data ourselves instead of letting the browser reload the page
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(event.currentTarget); // reads the inputs by their name attribute
     setError('');
 
+    // next.config.ts forwards /api/... to the backend (POST /auth/login)
     const response = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
