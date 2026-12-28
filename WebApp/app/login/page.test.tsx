@@ -1,62 +1,54 @@
-// Tests for the login page: we simulate a user typing and clicking, and check how the page reacts.
-// The real backend is not used: fetch is replaced by a fake (mock) that answers whatever each test needs.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'; // draw the page in a fake browser and interact with it
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'; // test runner: define tests, check results, create fakes
-import LoginPage from './page'; // the component under test
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import LoginPage from './page';
 
-// Fake functions (mocks): they do nothing by themselves, but record every call,
-// so we can check later whether and with which arguments they were called.
+// Mocks are fake functions that record every call, so the tests can check what the page did
 const fetchMock = vi.fn(); // replaces the real backend
 const reloadMock = vi.fn(); // after a reload, proxy.ts redirects to the start page
 
-// Runs before every test: swap the real browser functions for our fakes
+// Before each test: use the fakes instead of the real fetch and reload
 beforeEach(() => {
-  vi.stubGlobal('fetch', fetchMock); // every fetch(...) in the page now calls fetchMock instead of the network
-  // Keep everything of window.location and only replace reload (the fake browser cannot really reload)
-  vi.stubGlobal('location', { ...window.location, reload: reloadMock });
+  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal('location', { ...window.location, reload: reloadMock }); // only reload is replaced
 });
 
-// Runs after every test: undo the swap and forget recorded calls, so the tests do not influence each other
+// After each test: restore the real functions and clear recorded calls, so the tests do not influence each other
 afterEach(() => {
-  vi.unstubAllGlobals(); // the real fetch and location are back
-  vi.clearAllMocks(); // reset the call history of fetchMock and reloadMock
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
 });
 
-// Helper for all tests: shows the page, fills in the form and clicks the button, like a real user
+/** Shows the login page, fills in the form and clicks "Login", like a user. */
 function submitLogin() {
-  render(<LoginPage />); // draw the login page in the fake browser
-  // Find each input by its visible label and type into it.
-  // /username/i ignores upper/lower case and the " *" that MUI adds to required fields.
+  render(<LoginPage />);
+  // Regex, because MUI adds " *" to the labels of required fields
   fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'dev' } });
   fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'secret' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Login' })); // click the button labelled "Login"
+  fireEvent.click(screen.getByRole('button', { name: 'Login' }));
 }
 
-// Case 1: correct login data -> the page reloads, then proxy.ts sends the user to the start page
+// Correct login: the page sends the typed data to the backend and reloads,
+// so proxy.ts can redirect to the start page
 it('sends the login data and reloads the page', async () => {
-  fetchMock.mockResolvedValue({ ok: true, status: 200 }); // the fake backend answers "200 OK"
+  fetchMock.mockResolvedValue({ ok: true, status: 200 }); // the backend accepts the login
   submitLogin();
-  // The page waits for the backend (await fetch), so we wait until reload has been called
-  await waitFor(() => expect(reloadMock).toHaveBeenCalled());
-  // What did the page send? calls[0] is the first fetch call with its two arguments: URL and options
-  const [url, options] = fetchMock.mock.calls[0];
-  expect(url).toBe('/api/auth/login'); // the right address (next.config.ts forwards /api to the backend)
-  expect(JSON.parse(options.body)).toEqual({ username: 'dev', password: 'secret' }); // exactly what was typed in
+  await waitFor(() => expect(reloadMock).toHaveBeenCalled()); // the page waits for fetch first
+  const [url, options] = fetchMock.mock.calls[0]; // arguments of the first fetch call
+  expect(url).toBe('/api/auth/login');
+  expect(JSON.parse(options.body)).toEqual({ username: 'dev', password: 'secret' });
 });
 
-// Case 2: wrong username or password -> error message, the user stays on the login page
+// Wrong username or password: an error message appears and the user stays on the login page
 it('shows an error and stays on the page if the login is wrong', async () => {
-  fetchMock.mockResolvedValue({ ok: false, status: 401 }); // 401 = the backend rejects the login data
+  fetchMock.mockResolvedValue({ ok: false, status: 401 }); // the backend rejects the login data
   submitLogin();
-  // findByRole waits until the error box appears (an MUI Alert has the role "alert")
-  expect(await screen.findByRole('alert')).toHaveTextContent('Wrong username or password');
-  expect(reloadMock).not.toHaveBeenCalled(); // no reload, so the user can try again
+  expect(await screen.findByRole('alert')).toHaveTextContent('Wrong username or password'); // findByRole waits for the alert
+  expect(reloadMock).not.toHaveBeenCalled();
 });
 
-// Case 3: the backend has a problem -> a different message, so it does not look like a wrong password
+// Backend problem: a different message, so it does not look like a wrong password
 it('shows a different error if the backend is not available', async () => {
-  // 500 = server error; the /api forwarding also answers with 500 if the backend is not running
-  fetchMock.mockResolvedValue({ ok: false, status: 500 });
+  fetchMock.mockResolvedValue({ ok: false, status: 500 }); // the /api forwarding answers 500 if the backend is down
   submitLogin();
-  expect(await screen.findByRole('alert')).toHaveTextContent('currently not possible'); // part of the message is enough
+  expect(await screen.findByRole('alert')).toHaveTextContent('currently not possible');
 });
