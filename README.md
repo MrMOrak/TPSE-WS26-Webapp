@@ -162,7 +162,7 @@ For development, the indexer works on a dummy copy of the department's file shar
 To use a different location locally, set the variable, e.g. `export DUMMY_DRIVE_PATH=~/data/FG_Laufwerk_Dummy`.
 
 With Docker, the path is read from `.env` (`DUMMY_DRIVE_PATH`, default `/data/FG_Laufwerk_Dummy`).
-Without Docker, the backend does not read `.env` yet (planned in TPSE-47); it uses the default from `Backend/config.py` or the value of `export DUMMY_DRIVE_PATH=...`.
+Without Docker, `DUMMY_DRIVE_PATH` is not read from `.env` yet (planned in TPSE-47); it uses the default from `Backend/config.py` or the value of `export DUMMY_DRIVE_PATH=...`.
 
 ### Switching to the real drive
 `DUMMY_DRIVE_PATH` points to the dummy drive by default. To index the real
