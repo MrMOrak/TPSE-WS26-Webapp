@@ -63,8 +63,8 @@ Production build of the frontend: `npm run build` followed by `npm run start`.
 
 Make sure Docker is installed and running.
 
-Add .env file from .env-example and add our credentials into the variables, including the login (`AUTH_USER`, `AUTH_PASSWORD`). 
-Password should not include special characters.
+Add a `.env` file based on `.env-example` and fill in the values. For the login, set `AUTH_USER` and create `AUTH_PASSWORD_HASH` as described in [Changing the shared password](#changing-the-shared-password).
+The database password (`POSTGRES_PASSWORD`) should not include special characters.
 
 Full application, from the project root `./`:
 
@@ -76,6 +76,64 @@ Starts the database, frontend, and backend.
 
 - Frontend: http://localhost:3000
 - Backend: http://localhost:8000
+
+## Changing the shared password
+
+All users share one login. `.env` contains only a hash of the password, never the password itself. A change takes effect after the backend is restarted, which also logs everyone out.
+
+### With Docker
+
+Run all commands from the project root.
+
+1. Run this command and type the new password twice when asked. The password stays invisible while you type:
+
+   ```bash
+   docker compose run --rm --no-deps --build backend python -m auth.passwords
+   ```
+
+   All characters are allowed. The limit is 72 bytes: a normal letter counts as 1, an umlaut as 2.
+
+2. The command prints a line starting with `AUTH_PASSWORD_HASH=`. Copy the whole line, including the single quotes, into `.env` (project root) and replace the old `AUTH_PASSWORD_HASH` line.
+3. Apply the change:
+
+   ```bash
+   docker compose up -d
+   ```
+
+   Do not use `docker compose restart` here: it keeps the old password.
+
+### Without Docker
+
+1. From `Backend/`, with the virtual environment activated, run this command and type the new password twice when asked:
+
+   ```bash
+   python -m auth.passwords
+   ```
+
+2. Copy the printed line, including the single quotes, into `Backend/.env` and replace the old `AUTH_PASSWORD_HASH` line.
+3. Stop the backend with `Ctrl+C`, open a new terminal, activate the virtual environment and start the backend again from `Backend/`:
+
+   ```bash
+   uvicorn main:app --reload
+   ```
+
+### Check that it worked
+
+1. Reload the web app in a browser that was logged in: the login page appears.
+2. The old password is rejected, the new one works.
+
+If neither password works, check that the hash in `.env` is complete and in single quotes.
+
+### Log everyone out without changing the password
+
+Sessions are kept in the backend's memory, so a restart ends all of them:
+
+```bash
+docker compose restart backend
+```
+
+Without Docker, stop the backend with `Ctrl+C` and start it again.
+
 
 ## Dummy Drive
 

@@ -4,7 +4,9 @@ from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
 
-load_dotenv()  # reads Backend/.env (AUTH_USER, AUTH_PASSWORD, COOKIE_SECURE)
+from auth.passwords import verify_password
+
+load_dotenv()  # reads Backend/.env (AUTH_USER, AUTH_PASSWORD_HASH, COOKIE_SECURE)
 
 SESSION_COOKIE = "session"
 SESSION_LIFETIME = timedelta(days=7)
@@ -21,12 +23,12 @@ def _now() -> datetime:
 def check_credentials(username: str, password: str) -> bool:
     """Checks against the single shared login that all users of the system use."""
     expected_username = os.getenv("AUTH_USER", "")
-    expected_password = os.getenv("AUTH_PASSWORD", "")
-    if not expected_username or not expected_password:
+    password_hash = os.getenv("AUTH_PASSWORD_HASH", "")
+    if not expected_username or not password_hash:
         return False  # no login configured -> nobody gets in
     # compare_digest takes the same time wherever the strings differ (prevents timing attacks)
     username_ok = secrets.compare_digest(username.encode(), expected_username.encode())
-    password_ok = secrets.compare_digest(password.encode(), expected_password.encode())
+    password_ok = verify_password(password, password_hash)
     return username_ok and password_ok
 
 
